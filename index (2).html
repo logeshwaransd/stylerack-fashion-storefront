@@ -1,0 +1,2223 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" data-theme="light">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StyleRack — Luxury Editorial Fashion Boutique</title>
+
+    <!-- Google Fonts: Cormorant Garamond (Luxury Serif) & Plus Jakarta Sans (Clean UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+                    },
+                },
+            },
+        };
+    </script>
+
+    <style>
+        /* ===================================================================
+           CSS VARIABLES: WARM EDITORIAL IVORY (LIGHT) & OBSIDIAN GOLD (DARK)
+           =================================================================== */
+        :root,
+        [data-theme="light"] {
+            --bg-main: #FAF8F5;
+            --bg-surface: #FFFFFF;
+            --bg-subtle: #F2EDE6;
+            --text-primary: #161514;
+            --text-secondary: #68625C;
+            --border-color: #E5DED4;
+            --accent: #B86547;
+            --accent-hover: #9C5136;
+            --accent-soft: rgba(184, 101, 71, 0.12);
+            --btn-primary-bg: #161514;
+            --btn-primary-text: #FAF8F5;
+            --card-shadow: 0 20px 40px -18px rgba(22, 21, 20, 0.14);
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #0D0D0F;
+            --bg-surface: #16161A;
+            --bg-subtle: #1F1F24;
+            --text-primary: #F5F2EB;
+            --text-secondary: #9E9890;
+            --border-color: #2B2B32;
+            --accent: #D4AF37;
+            --accent-hover: #E5C158;
+            --accent-soft: rgba(212, 175, 55, 0.14);
+            --btn-primary-bg: #D4AF37;
+            --btn-primary-text: #0D0D0F;
+            --card-shadow: 0 22px 44px -18px rgba(0, 0, 0, 0.65);
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .bg-theme-main { background-color: var(--bg-main); }
+        .bg-theme-surface { background-color: var(--bg-surface); }
+        .bg-theme-subtle { background-color: var(--bg-subtle); }
+        .text-theme-primary { color: var(--text-primary); }
+        .text-theme-secondary { color: var(--text-secondary); }
+        .border-theme { border-color: var(--border-color); }
+        .text-theme-accent { color: var(--accent); }
+        .bg-theme-accent { background-color: var(--accent); }
+        .bg-theme-accent-soft { background-color: var(--accent-soft); }
+
+        .btn-editorial {
+            background-color: var(--btn-primary-bg);
+            color: var(--btn-primary-text);
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .btn-editorial:hover:not(:disabled) {
+            background-color: var(--accent);
+            color: #FFFFFF;
+            transform: translateY(-1px);
+        }
+        [data-theme="dark"] .btn-editorial:hover:not(:disabled) {
+            background-color: var(--accent-hover);
+            color: #0D0D0F;
+        }
+
+        /* Glassmorphic Header Scroll State */
+        header.header-scrolled {
+            box-shadow: 0 8px 30px -12px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Editorial Marquee Announcement Bar */
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 34s linear infinite;
+        }
+        .marquee-track:hover {
+            animation-play-state: paused;
+        }
+
+        /* Dramatic Hero Subtle Slow Zoom */
+        @keyframes heroZoom {
+            0% { transform: scale(1.0); }
+            50% { transform: scale(1.07); }
+            100% { transform: scale(1.0); }
+        }
+        .hero-bg-zoom {
+            animation: heroZoom 22s ease-in-out infinite;
+        }
+
+        /* Page Transition Animation */
+        @keyframes pageFadeSlide {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .page-enter {
+            animation: pageFadeSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Scroll Reveal Staggered Cards */
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-item.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Product Card Hover: Image Crossfade, Zoom & Slide-up Quick Add */
+        .product-figure {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+        .product-figure:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--card-shadow);
+            border-color: var(--accent);
+        }
+        .product-img-primary,
+        .product-img-secondary {
+            transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .product-figure:hover .product-img-primary {
+            transform: scale(1.06);
+        }
+        .product-figure:hover .product-img-secondary {
+            opacity: 1;
+            transform: scale(1.06);
+        }
+        .quick-add-bar {
+            transform: translateY(100%);
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .product-figure:hover .quick-add-bar {
+            transform: translateY(0);
+        }
+
+        /* Product Detail Main Image Hover Zoom */
+        .pdp-zoom-container {
+            overflow: hidden;
+            cursor: zoom-in;
+        }
+        .pdp-zoom-img {
+            transition: transform 0.25s ease-out;
+            transform-origin: center center;
+        }
+
+        /* Smooth Accordion */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Range Slider */
+        input[type="range"].price-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 5px;
+            border-radius: 9999px;
+            background: var(--border-color);
+            outline: none;
+        }
+        input[type="range"].price-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            background: var(--accent);
+            cursor: pointer;
+            border: 2px solid var(--bg-surface);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Cart Badge Bounce */
+        @keyframes badgeBounce {
+            0% { transform: scale(1); }
+            40% { transform: scale(1.4); }
+            70% { transform: scale(0.92); }
+            100% { transform: scale(1); }
+        }
+        .badge-bounce {
+            animation: badgeBounce 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden">
+
+    <!-- ===================================================================== -->
+    <!-- EDITORIAL MARQUEE ANNOUNCEMENT BAR                                    -->
+    <!-- ===================================================================== -->
+    <div class="bg-[#161514] text-[#FAF8F5] text-[10px] sm:text-[11px] tracking-[0.22em] uppercase py-2.5 overflow-hidden border-b border-white/10">
+        <div class="marquee-track">
+            <span class="mx-8">FREE EXPRESS SHIPPING ABOVE ₹4,999</span>
+            <span class="text-[#D4AF37]">•</span>
+            <span class="mx-8">NEW AUTUMN / WINTER EDITORIAL DROP</span>
+            <span class="text-[#D4AF37]">•</span>
+            <span class="mx-8">USE CODE STYLE15 FOR 15% OFF</span>
+            <span class="text-[#D4AF37]">•</span>
+            <span class="mx-8">COMPLIMENTARY 14-DAY RETURNS</span>
+            <span class="text-[#D4AF37]">•</span>
+            <span class="mx-8">FREE EXPRESS SHIPPING ABOVE ₹4,999</span>
+            <span class="text-[#D4AF37]">•</span>
+            <span class="mx-8">NEW AUTUMN / WINTER EDITORIAL DROP</span>
+            <span class="text-[#D4AF37]">•</span>
+            <span class="mx-8">USE CODE STYLE15 FOR 15% OFF</span>
+            <span class="text-[#D4AF37]">•</span>
+            <span class="mx-8">COMPLIMENTARY 14-DAY RETURNS</span>
+            <span class="text-[#D4AF37]">•</span>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- GLASSMORPHIC STICKY HEADER                                            -->
+    <!-- ===================================================================== -->
+    <header id="mainHeader" class="sticky top-0 z-40 border-b border-theme backdrop-blur-xl transition-all duration-300" style="background-color: color-mix(in srgb, var(--bg-main) 88%, transparent);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+                <!-- Brand Logo (Navigates Home) -->
+                <a href="#collection" id="brandHomeLink" class="flex items-center gap-3 group shrink-0">
+                    <div class="w-9 h-9 rounded-lg flex items-center justify-center font-serif font-bold text-lg tracking-tight btn-editorial">
+                        SR
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-2xl sm:text-[26px] font-semibold tracking-tight leading-none text-theme-primary">
+                            StyleRack
+                        </span>
+                        <span class="text-[9px] uppercase tracking-[0.25em] text-theme-secondary hidden sm:block mt-0.5">
+                            Maison de Mode
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Live Search -->
+                <div class="hidden md:flex flex-1 max-w-md mx-4">
+                    <div class="relative w-full">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-theme-secondary">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+                            </svg>
+                        </span>
+                        <input
+                            id="searchInput"
+                            type="text"
+                            placeholder="Search trench coats, silk dresses, kurtas..."
+                            aria-label="Search clothing items"
+                            class="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm bg-theme-surface text-theme-primary border border-theme rounded-full focus:outline-none focus:ring-2 focus:ring-[var(--accent)] transition-all placeholder:text-[var(--text-secondary)]"
+                        />
+                    </div>
+                </div>
+
+                <!-- Right Controls: Theme, Wishlist, Real-Time Cart -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Theme Toggle -->
+                    <button
+                        id="themeToggleBtn"
+                        type="button"
+                        aria-label="Toggle Light and Dark Theme"
+                        class="p-2.5 rounded-full bg-theme-surface border border-theme text-theme-primary hover:border-[var(--accent)] transition-colors"
+                    >
+                        <svg id="sunIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                        <svg id="moonIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                        </svg>
+                    </button>
+
+                    <!-- Wishlist Button -->
+                    <button
+                        id="openWishlistBtn"
+                        type="button"
+                        aria-label="Open Wishlist"
+                        class="relative p-2.5 rounded-full bg-theme-surface border border-theme text-theme-primary hover:border-[var(--accent)] transition-colors"
+                    >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                        </svg>
+                        <span id="headerWishlistCount" class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 text-[10px] font-bold rounded-full bg-theme-accent text-white flex items-center justify-center">0</span>
+                    </button>
+
+                    <!-- Real-Time Cart Trigger -->
+                    <button
+                        id="openCartBtn"
+                        type="button"
+                        aria-label="Open Shopping Bag"
+                        class="flex items-center gap-2.5 px-3.5 sm:px-4 py-2 rounded-full btn-editorial shadow-sm active:scale-95"
+                    >
+                        <div class="flex items-center">
+                            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                            </svg>
+                            <span id="headerCartCount" class="ml-1.5 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold rounded-full bg-white text-black">0</span>
+                        </div>
+                        <span class="h-4 w-px bg-current opacity-25 hidden sm:inline-block"></span>
+                        <span id="headerCartTotal" class="text-xs sm:text-sm font-semibold tracking-tight">₹0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Search -->
+            <div class="pb-3 md:hidden">
+                <div class="relative w-full">
+                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-theme-secondary">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+                        </svg>
+                    </span>
+                    <input
+                        id="mobileSearchInput"
+                        type="text"
+                        placeholder="Search StyleRack collection..."
+                        class="w-full pl-10 pr-4 py-2 text-xs bg-theme-surface text-theme-primary border border-theme rounded-full focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+                    />
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: COLLECTION PAGE (HERO + FILTERS + SEMANTIC <figure> GRID)     -->
+    <!-- ===================================================================== -->
+    <div id="collectionView" class="page-enter">
+        <!-- Full-Bleed Fashion Editorial Hero -->
+        <section class="relative w-full min-h-[72vh] sm:min-h-[78vh] flex items-end overflow-hidden bg-[#141312]">
+            <img
+                src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1800&q=85"
+                alt="StyleRack Autumn Winter Fashion Editorial"
+                onerror="this.src='https://placehold.co/1800x900/1a1918/e8e2d8?text=STYLERACK+EDITORIAL'"
+                class="hero-bg-zoom absolute inset-0 w-full h-full object-cover object-center opacity-75"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/20"></div>
+
+            <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-14 sm:pb-20 pt-24">
+                <div class="max-w-2xl space-y-5">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F5F2EB]">
+                        Autumn / Winter 2026 Editorial
+                    </span>
+                    <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-medium text-white leading-[1.03] tracking-tight">
+                        Quiet Luxury, <span class="italic font-normal text-[#E5C158]">Tailored</span> for Now.
+                    </h1>
+                    <p class="text-sm sm:text-base text-white/80 max-w-lg leading-relaxed font-light">
+                        Discover 12 architectural silhouettes across Men, Women, Streetwear, Festive, and Accessories. Click any piece to explore the full editorial lookbook.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <a href="#catalogSection" class="px-7 py-3.5 rounded-full bg-white text-[#161514] hover:bg-[#D4AF37] hover:text-[#0D0D0F] text-xs font-bold uppercase tracking-[0.16em] transition-all">
+                            Explore Collection
+                        </a>
+                        <div class="px-4 py-2.5 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-xs text-white/90">
+                            Code <span class="font-mono font-bold text-[#E5C158]">STYLE15</span> • 15% Off
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filter Bar & Semantic <figure> Product Catalog -->
+        <main id="catalogSection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+            <!-- Category Pills -->
+            <nav aria-label="Clothing categories" class="mb-6">
+                <div id="categoryFilters" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-2">
+                    <!-- Built dynamically via JS -->
+                </div>
+            </nav>
+
+            <!-- Controls Row: Results Counter, Price Slider, Sort, Clear -->
+            <div class="bg-theme-surface border border-theme rounded-2xl p-4 sm:p-5 mb-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="flex items-center justify-between lg:justify-start gap-4">
+                    <p id="resultsCounter" class="text-sm font-medium text-theme-primary">
+                        Showing 12 of 12 pieces
+                    </p>
+                    <button id="clearFiltersBarBtn" type="button" class="text-xs font-semibold text-theme-accent hover:underline hidden">
+                        Clear Filters
+                    </button>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+                    <!-- Max Price Range Slider -->
+                    <div class="flex items-center gap-3">
+                        <label for="priceRangeSlider" class="text-xs font-semibold uppercase tracking-wider text-theme-secondary whitespace-nowrap">
+                            Max: <span id="priceRangeValue" class="text-theme-primary font-bold">₹10,000</span>
+                        </label>
+                        <input id="priceRangeSlider" type="range" min="1000" max="10000" step="500" value="10000" class="price-slider w-32 sm:w-40" />
+                    </div>
+
+                    <!-- Sort Dropdown -->
+                    <div class="flex items-center gap-2.5">
+                        <label for="sortSelect" class="text-xs font-semibold uppercase tracking-wider text-theme-secondary">Sort</label>
+                        <select id="sortSelect" class="bg-theme-main border border-theme text-xs sm:text-sm text-theme-primary rounded-full px-3.5 py-2 focus:outline-none focus:border-[var(--accent)] cursor-pointer">
+                            <option value="featured">Featured</option>
+                            <option value="price-asc">Price: Low to High</option>
+                            <option value="price-desc">Price: High to Low</option>
+                            <option value="rating-desc">Top Rated</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Semantic <figure> & <figcaption> Product Grid -->
+            <section id="productGrid" aria-label="Clothing Collection" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7">
+                <!-- Populated dynamically via JS DOM manipulation -->
+            </section>
+
+            <!-- Empty Filter State -->
+            <div id="emptyState" class="hidden text-center py-20 px-4 bg-theme-surface rounded-2xl border border-theme">
+                <h3 class="font-serif text-3xl font-medium text-theme-primary">No matching silhouettes</h3>
+                <p class="text-sm text-theme-secondary mt-2 max-w-sm mx-auto">
+                    Adjust your maximum price slider or reset your filters to view the full editorial catalog.
+                </p>
+                <button id="resetFiltersBtn" type="button" class="mt-6 px-6 py-2.5 rounded-full btn-editorial text-xs font-bold uppercase tracking-wider">
+                    Reset All Filters
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: DEDICATED PRODUCT DETAIL PAGE (SPA HASH ROUTE #product/{id})  -->
+    <!-- ===================================================================== -->
+    <div id="productDetailView" class="hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+            <!-- Top Navigation Bar: Back Button & Breadcrumbs -->
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-theme">
+                <button id="backToCollectionBtn" type="button" class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-theme-primary hover:text-theme-accent transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                    <span>Back to Collection</span>
+                </button>
+                <nav id="pdpBreadcrumbs" aria-label="Breadcrumb" class="text-xs text-theme-secondary flex items-center gap-2">
+                    <!-- Populated dynamically -->
+                </nav>
+            </div>
+
+            <!-- Main Product Detail Two-Column Layout -->
+            <div id="pdpMainContainer" class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+                <!-- Dynamically built via JS -->
+            </div>
+
+            <!-- Customer Reviews Section -->
+            <section id="pdpReviewsSection" class="mt-16 pt-12 border-t border-theme">
+                <!-- Dynamically built via JS -->
+            </section>
+
+            <!-- "You May Also Like" (4 Related Garments using <figure> & <figcaption>) -->
+            <section class="mt-16 pt-12 border-t border-theme">
+                <div class="flex items-end justify-between mb-8">
+                    <div>
+                        <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-theme-accent">Curated Pairing</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-medium text-theme-primary mt-1">You May Also Like</h2>
+                    </div>
+                </div>
+                <div id="relatedProductsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Related <figure> cards dynamically appended here -->
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- EDITORIAL FOOTER                                                      -->
+    <!-- ===================================================================== -->
+    <footer class="border-t border-theme bg-theme-surface mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-md flex items-center justify-center font-serif font-bold text-sm btn-editorial">SR</span>
+                <span class="font-serif text-xl font-semibold text-theme-primary">StyleRack</span>
+            </div>
+            <p class="text-xs text-theme-secondary text-center sm:text-right">
+                Semantic HTML5 (&lt;figure&gt; &amp; &lt;figcaption&gt;) • Vanilla JS Arrays &amp; DOM Manipulation • Real-Time Cart
+            </p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- SHARED DRAWER OVERLAY                                                 -->
+    <!-- ===================================================================== -->
+    <div id="drawerOverlay" class="fixed inset-0 bg-black/55 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300"></div>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE-OUT WISHLIST DRAWER                                             -->
+    <!-- ===================================================================== -->
+    <aside id="wishlistDrawer" aria-label="Wishlist" class="fixed top-0 right-0 h-full w-full max-w-md bg-theme-main z-50 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col border-l border-theme">
+        <div class="px-6 py-5 bg-theme-surface border-b border-theme flex items-center justify-between">
+            <div>
+                <h2 class="font-serif text-2xl font-semibold text-theme-primary">Saved Wishlist</h2>
+                <p id="wishlistCountText" class="text-xs text-theme-secondary mt-0.5">0 saved pieces</p>
+            </div>
+            <button id="closeWishlistBtn" type="button" aria-label="Close wishlist" class="p-2 rounded-full text-theme-secondary hover:bg-theme-subtle">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+        </div>
+        <div id="wishlistItemsContainer" class="flex-1 overflow-y-auto px-6 py-4 space-y-3.5"></div>
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE-OUT SHOPPING CART DRAWER                                        -->
+    <!-- ===================================================================== -->
+    <aside id="cartDrawer" aria-label="Shopping Bag" class="fixed top-0 right-0 h-full w-full max-w-md bg-theme-main z-50 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col border-l border-theme">
+        <div class="px-6 py-5 bg-theme-surface border-b border-theme flex items-center justify-between">
+            <div>
+                <h2 class="font-serif text-2xl font-semibold text-theme-primary">Your Bag</h2>
+                <p id="drawerItemCountText" class="text-xs text-theme-secondary mt-0.5">0 items selected</p>
+            </div>
+            <button id="closeCartBtn" type="button" aria-label="Close cart" class="p-2 rounded-full text-theme-secondary hover:bg-theme-subtle">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+        </div>
+
+        <!-- Free Shipping Progress Bar -->
+        <div class="px-6 py-3 bg-theme-subtle border-b border-theme">
+            <p id="shippingProgressText" class="text-xs font-medium text-theme-primary mb-1.5">Add ₹4,999 for complimentary express shipping</p>
+            <div class="w-full h-1.5 bg-theme-surface rounded-full overflow-hidden border border-theme">
+                <div id="shippingProgressBar" class="h-full bg-theme-accent rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Cart Items -->
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto px-6 py-4 space-y-3.5"></div>
+
+        <!-- Promo Code & Real-Time Cost Breakdown -->
+        <div class="p-5 bg-theme-surface border-t border-theme space-y-4">
+            <div class="space-y-2">
+                <div class="flex gap-2">
+                    <input id="couponInput" type="text" placeholder="Promo code (STYLE15, FIRST500)" class="flex-1 px-3.5 py-2 text-xs uppercase bg-theme-main text-theme-primary border border-theme rounded-full focus:outline-none focus:border-[var(--accent)]" />
+                    <button id="applyCouponBtn" type="button" class="px-4 py-2 rounded-full text-xs font-semibold btn-editorial">Apply</button>
+                </div>
+                <div id="couponQuickChips" class="flex flex-wrap items-center gap-1.5"></div>
+                <p id="couponFeedback" class="text-[11px] font-medium hidden"></p>
+            </div>
+
+            <div class="space-y-1.5 text-xs sm:text-sm pt-2 border-t border-theme">
+                <div class="flex justify-between text-theme-secondary"><span>Subtotal</span><span id="cartSubtotal" class="font-medium text-theme-primary">₹0</span></div>
+                <div id="discountRow" class="hidden justify-between text-emerald-600 font-medium"><span id="discountLabel">Discount</span><span id="cartDiscount">-₹0</span></div>
+                <div class="flex justify-between text-theme-secondary"><span>Express Shipping</span><span id="cartShipping" class="font-medium text-theme-primary">₹0</span></div>
+                <div class="flex justify-between text-theme-secondary"><span>Estimated GST (5%)</span><span id="cartTax" class="font-medium text-theme-primary">₹0</span></div>
+                <div class="pt-2.5 border-t border-theme flex justify-between items-baseline">
+                    <span class="font-semibold text-base text-theme-primary">Grand Total</span>
+                    <span id="cartGrandTotal" class="font-serif text-2xl font-bold text-theme-primary">₹0</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5">
+                <button id="clearCartBtn" type="button" disabled class="col-span-1 py-3 rounded-full border border-theme text-xs font-semibold text-theme-secondary hover:text-red-500 hover:border-red-400 transition-colors disabled:opacity-40 disabled:pointer-events-none">Clear</button>
+                <button id="checkoutBtn" type="button" disabled class="col-span-2 py-3 rounded-full btn-editorial text-xs uppercase tracking-wider font-bold shadow-sm disabled:opacity-40 disabled:pointer-events-none">Proceed to Checkout</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- SIZE GUIDE MODAL                                                      -->
+    <!-- ===================================================================== -->
+    <div id="sizeGuideModal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-xs">
+        <div class="bg-theme-surface border border-theme rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative">
+            <button id="closeSizeGuideBtn" type="button" aria-label="Close Size Guide" class="absolute top-4 right-4 p-2 rounded-full text-theme-secondary hover:bg-theme-subtle">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-theme-accent">Atelier Measurements</span>
+            <h3 class="font-serif text-2xl font-semibold text-theme-primary mt-1 mb-4">International Size Guide</h3>
+            <div class="overflow-x-auto rounded-xl border border-theme">
+                <table class="w-full text-xs text-left">
+                    <thead class="bg-theme-subtle text-theme-secondary uppercase text-[10px] tracking-wider">
+                        <tr>
+                            <th class="px-4 py-2.5">Size</th>
+                            <th class="px-4 py-2.5">Chest (in)</th>
+                            <th class="px-4 py-2.5">Waist (in)</th>
+                            <th class="px-4 py-2.5">Length (in)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-[var(--border-color)] text-theme-primary">
+                        <tr><td class="px-4 py-2.5 font-bold">XS</td><td class="px-4 py-2.5">34 - 36</td><td class="px-4 py-2.5">28 - 30</td><td class="px-4 py-2.5">26.5"</td></tr>
+                        <tr><td class="px-4 py-2.5 font-bold">S</td><td class="px-4 py-2.5">36 - 38</td><td class="px-4 py-2.5">30 - 32</td><td class="px-4 py-2.5">27.5"</td></tr>
+                        <tr><td class="px-4 py-2.5 font-bold">M</td><td class="px-4 py-2.5">38 - 40</td><td class="px-4 py-2.5">32 - 34</td><td class="px-4 py-2.5">28.5"</td></tr>
+                        <tr><td class="px-4 py-2.5 font-bold">L</td><td class="px-4 py-2.5">40 - 42</td><td class="px-4 py-2.5">34 - 36</td><td class="px-4 py-2.5">29.5"</td></tr>
+                        <tr><td class="px-4 py-2.5 font-bold">XL</td><td class="px-4 py-2.5">42 - 44</td><td class="px-4 py-2.5">36 - 38</td><td class="px-4 py-2.5">30.5"</td></tr>
+                        <tr><td class="px-4 py-2.5 font-bold">XXL</td><td class="px-4 py-2.5">44 - 46</td><td class="px-4 py-2.5">38 - 40</td><td class="px-4 py-2.5">31.5"</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MULTI-STEP CHECKOUT MODAL & DIGITAL INVOICE                           -->
+    <!-- ===================================================================== -->
+    <div id="checkoutModal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-xs">
+        <div class="bg-theme-surface border border-theme rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
+            <button id="closeCheckoutModalBtn" type="button" aria-label="Close Checkout" class="absolute top-4 right-4 p-2 rounded-full text-theme-secondary hover:bg-theme-subtle">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+
+            <!-- Step 1: Form -->
+            <div id="checkoutStepForm">
+                <span class="text-[11px] font-semibold uppercase tracking-widest text-theme-accent">Step 1 of 2 • Delivery</span>
+                <h3 class="font-serif text-3xl font-medium text-theme-primary mt-1">Complete Your Order</h3>
+                <p id="checkoutSummaryLine" class="text-xs text-theme-secondary mt-1 mb-5"></p>
+
+                <form id="checkoutForm" class="space-y-4" novalidate>
+                    <div>
+                        <label for="custName" class="block text-xs font-semibold text-theme-primary mb-1">Full Name *</label>
+                        <input id="custName" type="text" required placeholder="e.g. Aarav Sharma" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-theme-main border border-theme text-theme-primary focus:outline-none focus:border-[var(--accent)]" />
+                    </div>
+                    <div>
+                        <label for="custPhone" class="block text-xs font-semibold text-theme-primary mb-1">Phone Number *</label>
+                        <input id="custPhone" type="tel" required placeholder="10-digit mobile number" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-theme-main border border-theme text-theme-primary focus:outline-none focus:border-[var(--accent)]" />
+                    </div>
+                    <div>
+                        <label for="custAddress" class="block text-xs font-semibold text-theme-primary mb-1">Delivery Address *</label>
+                        <textarea id="custAddress" rows="2" required placeholder="House No, Street, City, PIN Code" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-theme-main border border-theme text-theme-primary focus:outline-none focus:border-[var(--accent)]"></textarea>
+                    </div>
+                    <div>
+                        <span class="block text-xs font-semibold text-theme-primary mb-2">Payment Method</span>
+                        <div class="grid grid-cols-3 gap-2">
+                            <label class="cursor-pointer"><input type="radio" name="paymentMethod" value="UPI" checked class="peer sr-only" /><div class="text-center py-2.5 rounded-xl border border-theme text-xs font-semibold text-theme-secondary peer-checked:border-[var(--accent)] peer-checked:bg-theme-accent-soft peer-checked:text-theme-primary transition-all">UPI</div></label>
+                            <label class="cursor-pointer"><input type="radio" name="paymentMethod" value="Credit / Debit Card" class="peer sr-only" /><div class="text-center py-2.5 rounded-xl border border-theme text-xs font-semibold text-theme-secondary peer-checked:border-[var(--accent)] peer-checked:bg-theme-accent-soft peer-checked:text-theme-primary transition-all">Card</div></label>
+                            <label class="cursor-pointer"><input type="radio" name="paymentMethod" value="Cash on Delivery" class="peer sr-only" /><div class="text-center py-2.5 rounded-xl border border-theme text-xs font-semibold text-theme-secondary peer-checked:border-[var(--accent)] peer-checked:bg-theme-accent-soft peer-checked:text-theme-primary transition-all">COD</div></label>
+                        </div>
+                    </div>
+                    <p id="formErrorMsg" class="text-xs text-red-500 font-medium hidden"></p>
+                    <button type="submit" class="w-full py-3.5 rounded-full btn-editorial text-xs uppercase tracking-wider font-bold mt-2">Place Order &amp; Generate Invoice</button>
+                </form>
+            </div>
+
+            <!-- Step 2: Digital Invoice -->
+            <div id="checkoutStepInvoice" class="hidden">
+                <div class="w-12 h-12 rounded-full bg-emerald-500/15 text-emerald-500 flex items-center justify-center mx-auto mb-3">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                </div>
+                <h3 class="font-serif text-3xl font-medium text-center text-theme-primary">Order Confirmed</h3>
+                <p class="text-xs text-theme-secondary text-center mt-1">Your StyleRack digital invoice is ready.</p>
+                <div id="invoiceBody" class="mt-5 p-4 rounded-xl bg-theme-main border border-theme space-y-3 text-xs"></div>
+                <button id="finishCheckoutBtn" type="button" class="mt-6 w-full py-3.5 rounded-full btn-editorial text-xs uppercase tracking-wider font-bold">Continue Exploring</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TOAST NOTIFICATIONS CONTAINER                                         -->
+    <!-- ===================================================================== -->
+    <div id="toastContainer" aria-live="polite" class="fixed bottom-5 right-5 z-50 pointer-events-none flex flex-col gap-2.5 w-full max-w-xs sm:max-w-sm"></div>
+
+    <!-- ===================================================================== -->
+    <!-- VANILLA JAVASCRIPT APPLICATION LOGIC                                  -->
+    <!-- ===================================================================== -->
+    <script>
+        /**
+         * ====================================================================
+         * 1. CURATED 12-ITEM CATALOG WITH REAL HIGH-FASHION UNSPLASH PHOTOS
+         * ====================================================================
+         */
+        const fallbackImg = (title) => `https://placehold.co/900x1125/232220/e6dfd6?text=${encodeURIComponent(title)}`;
+
+        const products = [
+            {
+                id: 1,
+                name: 'Tailored Merino Trench Coat',
+                category: 'Men',
+                fabric: '70% Merino Wool • Structured',
+                price: 6499,
+                originalPrice: 7999,
+                rating: 4.9,
+                reviewsCount: 142,
+                sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+                colors: [
+                    { name: 'Camel', hex: '#B8895A' },
+                    { name: 'Charcoal', hex: '#2F3136' },
+                    { name: 'Espresso', hex: '#4E382D' }
+                ],
+                images: [
+                    'https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=900&q=85',
+                    'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=85',
+                    'https://images.unsplash.com/photo-1539533113208-f6df8cc8b543?auto=format&fit=crop&w=900&q=85'
+                ],
+                description: 'Double-breasted architectural overcoat cut from brushed Italian merino wool. Finished with notch lapels, horn buttons, and breathable satin lining.',
+                care: 'Dry clean only. Steam lightly on reverse to maintain structured drape.',
+                fit: 'Relaxed tailored fit. Model is 6\'1" wearing size L.',
+                reviews: [
+                    { author: 'Rohan M.', rating: 5, date: '2 weeks ago', text: 'Impeccable drape and weight. Looks straight out of a Milanese runway.' },
+                    { author: 'Kabir S.', rating: 5, date: '1 month ago', text: 'Warm without feeling bulky. The camel shade is rich and versatile.' }
+                ]
+            },
+            {
+                id: 2,
+                name: 'Belgian Linen Resort Shirt',
+                category: 'Men',
+                fabric: '100% European Flax Linen',
+                price: 2299,
+                originalPrice: 2899,
+                rating: 4.7,
+                reviewsCount: 98,
+                sizes: ['XS', 'S', 'M', 'L', 'XL'],
+                colors: [
+                    { name: 'Ivory', hex: '#E8E2D5' },
+                    { name: 'Sage', hex: '#7A8E7B' },
+                    { name: 'Slate', hex: '#556B82' }
+                ],
+                images: [
+                    'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&q=85',
+                    'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=900&q=85',
+                    'https://images.unsplash.com/photo-1589310243389-96a5483213a8?auto=format&fit=crop&w=900&q=85'
+                ],
+                description: 'Garment-washed European linen shirt engineered for effortless breathability and natural texture from coastal mornings to evening dinners.',
+                care: 'Machine wash cold gentle cycle. Line dry in shade.',
+                fit: 'True to size with a relaxed silhouette. Take your normal size.',
+                reviews: [
+                    { author: 'Aditya V.', rating: 5, date: '3 weeks ago', text: 'Softest linen I own. Zero itchiness and breathes wonderfully.' },
+                    { author: 'Vikram D.', rating: 4, date: '1 month ago', text: 'Great cut around the shoulders. Pairs easily with tailored trousers.' }
+                ]
+            },
+            {
+                id: 3,
+                name: 'Satin Bias-Cut Midi Dress',
+                category: 'Women',
+                fabric: 'Recycled Silk Satin • Fluid',
+                price: 4199,
+                originalPrice: 5299,
+                rating: 4.9,
+                reviewsCount: 164,
+                sizes: ['XS', 'S', 'M', 'L', 'XL'],
+                colors: [
+                    { name: 'Terracotta', hex: '#B86547' },
+                    { name: 'Obsidian', hex: '#1E1E22' },
+                    { name: 'Champagne', hex: '#D6C1A3' }
+                ],
+                images: [
+                    'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=85',
+                    'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=900&q=85',
+                    'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=900&q=85'
+                ],
+                description: 'Luminous evening silhouette cut on the bias for a liquid-like drape that skims the body with understated elegance.',
+                care: 'Hand wash cold or dry clean. Do not wring.',
+                fit: 'Fluid bias cut. Model is 5\'8" wearing size S.',
+                reviews: [
+                    { author: 'Meera K.', rating: 5, date: '1 week ago', text: 'The sheen is so subtle and expensive. Received endless compliments!' },
+                    { author: 'Ananya R.', rating: 5, date: '3 weeks ago', text: 'Fits like a dream and packs without heavy creasing.' }
+                ]
+            },
+            {
+                id: 4,
+                name: 'Pleated Wide-Leg Trousers',
+                category: 'Women',
+                fabric: 'Organic Cotton Twill • High-Rise',
+                price: 2899,
+                originalPrice: 3499,
+                rating: 4.7,
+                reviewsCount: 87,
+                sizes: ['XS', 'S', 'M', 'L', 'XL'],
+                colors: [
+                    { name: 'Oatmeal', hex: '#D3C7B8' },
+                    { name: 'Noir', hex: '#26262A' },
+                    { name: 'Olive', hex: '#59634A' }
+                ],
+                images: [
+                    'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&q=85',
+                    'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=900&q=85',
+                    'https://images.unsplash.com/photo-1584273143981-41c073dfe8f8?auto=format&fit=crop&w=900&q=85'
+                ],
+                description: 'Architectural double-pleated trousers featuring a high-rise waistband, deep side pockets, and crisp pressed front creases.',
+                care: 'Cold machine wash. Warm iron along pleats.',
+                fit: 'High-waisted, wide leg. True to size.',
+                reviews: [
+                    { author: 'Diya P.', rating: 5, date: '2 weeks ago', text: 'Finally wide-leg trousers that actually flatter the waist.' }
+                ]
+            },
+            {
+                id: 5,
+                name: 'Heavyweight Boxy Studio Hoodie',
+                category: 'Streetwear',
+                fabric: '450 GSM French Terry Cotton',
+                price: 3199,
+                originalPrice: 3999,
+                rating: 4.9,
+                reviewsCount: 215,
+                sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+                colors: [
+                    { name: 'Washed Onyx', hex: '#2C2C31' },
+                    { name: 'Forest', hex: '#2E473B' },
+                    { name: 'Rust', hex: '#9E4B36' }
+                ],
+                images: [
+                    'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85',
+                    'https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?auto=format&fit=crop&w=900&q=85',
+                    'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85'
+                ],
+                description: 'Drop-shoulder oversized studio hoodie cut from dense 450 GSM brushed French terry with a double-lined structured hood.',
+                care: 'Wash inside out cold. Dry flat to preserve boxy structure.',
+                fit: 'Intentionally oversized. Size down for a closer fit.',
+                reviews: [
+                    { author: 'Arjun T.', rating: 5, date: '5 days ago', text: 'The 450 GSM weight is unreal. Hood actually holds its shape.' }
+                ]
+            },
+            {
+                id: 6,
+                name: 'Utility Parachute Cargo Pants',
+                category: 'Streetwear',
+                fabric: 'Ripstop Nylon-Cotton Blend',
+                price: 3499,
+                originalPrice: 4199,
+                rating: 4.8,
+                reviewsCount: 119,
+                sizes: ['S', 'M', 'L', 'XL'],
+                colors: [
+                    { name: 'Khaki', hex: '#8E826B' },
+                    { name: 'Graphite', hex: '#373A40' },
+                    { name: 'Sand', hex: '#C9B99F' }
+                ],
+                images: [
+                    'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=85',
+                    'https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=900&q=85',
+                    'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=85'
+                ],
+                description: 'Technical streetwear trousers with articulated knee darts, bellows cargo pockets, and toggle-adjustable hems.',
+                care: 'Machine wash cold. Do not bleach.',
+                fit: 'Relaxed tapered fit with adjustable ankle toggles.',
+                reviews: [
+                    { author: 'Dev K.', rating: 5, date: '2 weeks ago', text: 'Super comfortable and the ripstop fabric feels indestructible.' }
+                ]
+            },
+            {
+                id: 7,
+                name: 'Handloom Silk Embroidered Kurta',
+                category: 'Festive',
+                fabric: 'Chanderi Silk-Cotton • Zari Trim',
+                price: 4999,
+                originalPrice: 6499,
+                rating: 4.9,
+                reviewsCount: 178,
+                sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+                colors: [
+                    { name: 'Royal Maroon', hex: '#7A2331' },
+                    { name: 'Teal', hex: '#1F5C63' },
+                    { name: 'Marigold', hex: '#C98A2B' }
+                ],
+                images: [
+                    'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=900&q=85',
+                    'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=85',
+                    'https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?auto=format&fit=crop&w=900&q=85'
+                ],
+                description: 'Regal festive kurta woven in Chanderi silk-cotton, detailed with tonal hand-embroidery along the mandarin collar and placket.',
+                care: 'Dry clean recommended to preserve metallic zari sheen.',
+                fit: 'Straight tailored festive silhouette.',
+                reviews: [
+                    { author: 'Siddharth N.', rating: 5, date: '1 week ago', text: 'Wore this to a wedding reception—looks truly royal.' }
+                ]
+            },
+            {
+                id: 8,
+                name: 'Banarasi Brocade Anarkali Set',
+                category: 'Festive',
+                fabric: 'Woven Silk Brocade • Gold Weave',
+                price: 7499,
+                originalPrice: 9299,
+                rating: 5.0,
+                reviewsCount: 94,
+                sizes: ['XS', 'S', 'M', 'L', 'XL'],
+                colors: [
+                    { name: 'Emerald', hex: '#1D5E46' },
+                    { name: 'Crimson', hex: '#8F2433' },
+                    { name: 'Indigo', hex: '#28365E' }
+                ],
+                images: [
+                    'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=85',
+                    'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=900&q=85',
+                    'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=85'
+                ],
+                description: 'Floor-grazing flared festive ensemble woven with heritage floral motifs and luminous gold zari borders.',
+                care: 'Dry clean only. Store wrapped in breathable muslin.',
+                fit: 'Fitted bodice with dramatic flared skirt.',
+                reviews: [
+                    { author: 'Priya M.', rating: 5, date: '2 weeks ago', text: 'Heirloom quality brocade. The flare is breathtaking.' }
+                ]
+            },
+            {
+                id: 9,
+                name: 'Raw Selvedge Denim Jacket',
+                category: 'Streetwear',
+                fabric: '13oz Japanese Selvedge Denim',
+                price: 4499,
+                originalPrice: 5499,
+                rating: 4.8,
+                reviewsCount: 131,
+                sizes: ['S', 'M', 'L', 'XL'],
+                colors: [
+                    { name: 'Raw Indigo', hex: '#2B3E59' },
+                    { name: 'Vintage Wash', hex: '#5C7694' },
+                    { name: 'Faded Black', hex: '#323338' }
+                ],
+                images: [
+                    'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=85',
+                    'https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=900&q=85',
+                    'https://images.unsplash.com/photo-1523205771623-e0faa4d2813d?auto=format&fit=crop&w=900&q=85'
+                ],
+                description: 'Modern cropped trucker jacket crafted from 13oz raw Japanese selvedge with antique copper rivets and chain-stitched seams.',
+                care: 'Spot clean or cold soak sparingly for custom fades.',
+                fit: 'Boxy cropped fit. True to size.',
+                reviews: [
+                    { author: 'Karan J.', rating: 5, date: '3 weeks ago', text: 'Crisp selvedge denim that already feels like a lifelong staple.' }
+                ]
+            },
+            {
+                id: 10,
+                name: 'Ribbed Merino Crewneck Knit',
+                category: 'Women',
+                fabric: '100% Extra-Fine Merino Wool',
+                price: 2699,
+                originalPrice: 3299,
+                rating: 4.8,
+                reviewsCount: 109,
+                sizes: ['XS', 'S', 'M', 'L', 'XL'],
+                colors: [
+                    { name: 'Cocoa', hex: '#634A3E' },
+                    { name: 'Cream', hex: '#E5DEC9' },
+                    { name: 'Burgundy', hex: '#6E2B38' }
+                ],
+                images: [
+                    'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=85',
+                    'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=900&q=85',
+                    'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85'
+                ],
+                description: 'Featherweight insulating knitwear spun from extra-fine merino wool for effortless layering across seasons.',
+                care: 'Hand wash cold with wool detergent. Dry flat.',
+                fit: 'Relaxed classic fit.',
+                reviews: [
+                    { author: 'Neha S.', rating: 5, date: '10 days ago', text: 'So soft against the skin and zero pilling so far.' }
+                ]
+            },
+            {
+                id: 11,
+                name: 'Structured Full-Grain Leather Tote',
+                category: 'Accessories',
+                fabric: 'Vegetable-Tanned Leather',
+                price: 4599,
+                originalPrice: 5799,
+                rating: 4.9,
+                reviewsCount: 156,
+                sizes: ['Free Size'],
+                colors: [
+                    { name: 'Cognac', hex: '#8F5232' },
+                    { name: 'Noir', hex: '#222225' },
+                    { name: 'Taupe', hex: '#94867A' }
+                ],
+                images: [
+                    'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=85',
+                    'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=85',
+                    'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=85'
+                ],
+                description: 'Architectural everyday carryall fitted with a padded 15-inch laptop sleeve, magnetic closure, and protective brass feet.',
+                care: 'Wipe with dry cloth. Condition leather annually.',
+                fit: 'Dimensions: 40cm W × 30cm H × 14cm D.',
+                reviews: [
+                    { author: 'Sanya G.', rating: 5, date: '1 week ago', text: 'Holds my MacBook and essentials while looking effortlessly chic.' }
+                ]
+            },
+            {
+                id: 12,
+                name: 'Brushed Cashmere Wrap Scarf',
+                category: 'Accessories',
+                fabric: '100% Mongolian Cashmere',
+                price: 1899,
+                originalPrice: 2499,
+                rating: 4.8,
+                reviewsCount: 83,
+                sizes: ['Free Size'],
+                colors: [
+                    { name: 'Oatmeal', hex: '#D6CCB8' },
+                    { name: 'Terracotta', hex: '#B86246' },
+                    { name: 'Charcoal', hex: '#3A3B40' }
+                ],
+                images: [
+                    'https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?auto=format&fit=crop&w=900&q=85',
+                    'https://images.unsplash.com/photo-1601924994987-69e26d50dc26?auto=format&fit=crop&w=900&q=85',
+                    'https://images.unsplash.com/photo-1584030373081-f37b7bb4fa8e?auto=format&fit=crop&w=900&q=85'
+                ],
+                description: 'Cloud-soft oversized wrap finished with hand-twisted fringe for chilly evenings and long-haul flights.',
+                care: 'Dry clean or gentle cold hand wash.',
+                fit: 'Generous 200cm × 70cm wrap proportions.',
+                reviews: [
+                    { author: 'Tara B.', rating: 5, date: '2 weeks ago', text: 'Feels like a warm cloud. The oatmeal hue matches everything.' }
+                ]
+            }
+        ];
+
+        const coupons = [
+            { code: 'STYLE15', type: 'percent', value: 15, minOrder: 0, label: '15% Off Subtotal' },
+            { code: 'FIRST500', type: 'flat', value: 500, minOrder: 2500, label: '₹500 Off (Min ₹2,500)' },
+            { code: 'FREESHIP', type: 'shipping', value: 0, minOrder: 0, label: 'Free Express Shipping' }
+        ];
+
+        // Core Application State (JavaScript Arrays)
+        let cart = [];
+        let wishlist = [];
+        let appliedCoupon = null;
+        let currentTheme = 'light';
+
+        // Filter State
+        let activeCategory = 'All';
+        let searchQuery = '';
+        let maxPrice = 10000;
+        let activeSort = 'featured';
+
+        const FREE_SHIPPING_THRESHOLD = 4999;
+        const FLAT_SHIPPING_RATE = 199;
+        const TAX_RATE = 0.05;
+
+        /**
+         * ====================================================================
+         * 2. LOCALSTORAGE PERSISTENCE
+         * ====================================================================
+         */
+        function loadState() {
+            try {
+                const c = localStorage.getItem('stylerack_v3_cart');
+                const w = localStorage.getItem('stylerack_v3_wishlist');
+                const cp = localStorage.getItem('stylerack_v3_coupon');
+                const t = localStorage.getItem('stylerack_v3_theme');
+                if (c) cart = JSON.parse(c);
+                if (w) wishlist = JSON.parse(w);
+                if (cp) appliedCoupon = JSON.parse(cp);
+                if (t === 'dark' || t === 'light') currentTheme = t;
+            } catch (e) {
+                console.warn('Storage load error:', e);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem('stylerack_v3_cart', JSON.stringify(cart));
+                localStorage.setItem('stylerack_v3_wishlist', JSON.stringify(wishlist));
+                localStorage.setItem('stylerack_v3_coupon', JSON.stringify(appliedCoupon));
+                localStorage.setItem('stylerack_v3_theme', currentTheme);
+            } catch (e) {
+                console.warn('Storage save error:', e);
+            }
+        }
+
+        /**
+         * ====================================================================
+         * 3. DOM REFERENCES & UTILITIES
+         * ====================================================================
+         */
+        const mainHeader = document.getElementById('mainHeader');
+        const collectionView = document.getElementById('collectionView');
+        const productDetailView = document.getElementById('productDetailView');
+        const productGridEl = document.getElementById('productGrid');
+        const categoryFiltersEl = document.getElementById('categoryFilters');
+        const resultsCounterEl = document.getElementById('resultsCounter');
+        const emptyStateEl = document.getElementById('emptyState');
+        const clearFiltersBarBtn = document.getElementById('clearFiltersBarBtn');
+        const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+        const searchInputEl = document.getElementById('searchInput');
+        const mobileSearchInputEl = document.getElementById('mobileSearchInput');
+        const priceRangeSliderEl = document.getElementById('priceRangeSlider');
+        const priceRangeValueEl = document.getElementById('priceRangeValue');
+        const sortSelectEl = document.getElementById('sortSelect');
+
+        // PDP Elements
+        const backToCollectionBtn = document.getElementById('backToCollectionBtn');
+        const pdpBreadcrumbsEl = document.getElementById('pdpBreadcrumbs');
+        const pdpMainContainerEl = document.getElementById('pdpMainContainer');
+        const pdpReviewsSectionEl = document.getElementById('pdpReviewsSection');
+        const relatedProductsGridEl = document.getElementById('relatedProductsGrid');
+
+        // Theme, Drawers & Badges
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const sunIcon = document.getElementById('sunIcon');
+        const moonIcon = document.getElementById('moonIcon');
+        const drawerOverlay = document.getElementById('drawerOverlay');
+        const cartDrawer = document.getElementById('cartDrawer');
+        const wishlistDrawer = document.getElementById('wishlistDrawer');
+        const openCartBtn = document.getElementById('openCartBtn');
+        const closeCartBtn = document.getElementById('closeCartBtn');
+        const openWishlistBtn = document.getElementById('openWishlistBtn');
+        const closeWishlistBtn = document.getElementById('closeWishlistBtn');
+        const headerCartCountEl = document.getElementById('headerCartCount');
+        const headerCartTotalEl = document.getElementById('headerCartTotal');
+        const headerWishlistCountEl = document.getElementById('headerWishlistCount');
+        const drawerItemCountTextEl = document.getElementById('drawerItemCountText');
+        const wishlistCountTextEl = document.getElementById('wishlistCountText');
+        const cartItemsContainerEl = document.getElementById('cartItemsContainer');
+        const wishlistItemsContainerEl = document.getElementById('wishlistItemsContainer');
+
+        // Cart Totals & Coupons
+        const shippingProgressTextEl = document.getElementById('shippingProgressText');
+        const shippingProgressBarEl = document.getElementById('shippingProgressBar');
+        const couponInputEl = document.getElementById('couponInput');
+        const applyCouponBtn = document.getElementById('applyCouponBtn');
+        const couponQuickChipsEl = document.getElementById('couponQuickChips');
+        const couponFeedbackEl = document.getElementById('couponFeedback');
+        const cartSubtotalEl = document.getElementById('cartSubtotal');
+        const discountRowEl = document.getElementById('discountRow');
+        const discountLabelEl = document.getElementById('discountLabel');
+        const cartDiscountEl = document.getElementById('cartDiscount');
+        const cartShippingEl = document.getElementById('cartShipping');
+        const cartTaxEl = document.getElementById('cartTax');
+        const cartGrandTotalEl = document.getElementById('cartGrandTotal');
+        const clearCartBtn = document.getElementById('clearCartBtn');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+
+        // Modals & Toast
+        const sizeGuideModal = document.getElementById('sizeGuideModal');
+        const closeSizeGuideBtn = document.getElementById('closeSizeGuideBtn');
+        const checkoutModal = document.getElementById('checkoutModal');
+        const closeCheckoutModalBtn = document.getElementById('closeCheckoutModalBtn');
+        const checkoutStepFormEl = document.getElementById('checkoutStepForm');
+        const checkoutStepInvoiceEl = document.getElementById('checkoutStepInvoice');
+        const checkoutSummaryLineEl = document.getElementById('checkoutSummaryLine');
+        const checkoutFormEl = document.getElementById('checkoutForm');
+        const formErrorMsgEl = document.getElementById('formErrorMsg');
+        const invoiceBodyEl = document.getElementById('invoiceBody');
+        const finishCheckoutBtn = document.getElementById('finishCheckoutBtn');
+        const toastContainerEl = document.getElementById('toastContainer');
+
+        function formatINR(amount) {
+            return '₹' + Math.round(amount).toLocaleString('en-IN');
+        }
+
+        function showToast(message, thumbUrl = null) {
+            const toast = document.createElement('div');
+            toast.className = 'pointer-events-auto flex items-center gap-3 p-2.5 pr-4 rounded-2xl bg-theme-surface border border-theme shadow-2xl text-xs font-medium text-theme-primary transform translate-y-4 opacity-0 transition-all duration-300';
+            if (thumbUrl) {
+                const img = document.createElement('img');
+                img.src = thumbUrl;
+                img.alt = '';
+                img.className = 'w-10 h-12 object-cover rounded-lg shrink-0';
+                toast.appendChild(img);
+            } else {
+                const dot = document.createElement('span');
+                dot.className = 'w-2 h-2 ml-2 rounded-full bg-theme-accent shrink-0';
+                toast.appendChild(dot);
+            }
+            const span = document.createElement('span');
+            span.textContent = message;
+            span.className = 'leading-snug';
+            toast.appendChild(span);
+
+            toastContainerEl.appendChild(toast);
+            requestAnimationFrame(() => toast.classList.remove('translate-y-4', 'opacity-0'));
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 2800);
+        }
+
+        function bounceBadge(el) {
+            el.classList.remove('badge-bounce');
+            void el.offsetWidth;
+            el.classList.add('badge-bounce');
+        }
+
+        // Scroll Reveal Observer
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08 });
+
+        window.addEventListener('scroll', () => {
+            mainHeader.classList.toggle('header-scrolled', window.scrollY > 20);
+        });
+
+        /**
+         * ====================================================================
+         * 4. THEME TOGGLE
+         * ====================================================================
+         */
+        function applyTheme(theme) {
+            currentTheme = theme;
+            document.documentElement.setAttribute('data-theme', theme);
+            sunIcon.classList.toggle('hidden', theme !== 'dark');
+            moonIcon.classList.toggle('hidden', theme === 'dark');
+            saveState();
+        }
+        themeToggleBtn.addEventListener('click', () => {
+            applyTheme(currentTheme === 'light' ? 'dark' : 'light');
+            showToast(`Switched to ${currentTheme === 'dark' ? 'Obsidian Gold' : 'Editorial Ivory'} mode`);
+        });
+
+        /**
+         * ====================================================================
+         * 5. SEMANTIC <figure> PRODUCT CARD BUILDER (REUSABLE)
+         * ====================================================================
+         */
+        function createProductFigureCard(product, staggerIndex = 0) {
+            let selectedColor = product.colors[0];
+            let selectedSize = product.sizes.includes('M') ? 'M' : product.sizes[0];
+            const discountPct = Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100);
+            const isWishlisted = wishlist.some((w) => w.id === product.id);
+
+            const figure = document.createElement('figure');
+            figure.className = 'product-figure reveal-item rounded-2xl overflow-hidden flex flex-col group';
+            figure.style.transitionDelay = `${Math.min(staggerIndex * 60, 360)}ms`;
+
+            // Media Container with Primary + Secondary Hover Crossfade Image
+            const mediaWrap = document.createElement('div');
+            mediaWrap.className = 'relative aspect-[4/5] overflow-hidden bg-theme-subtle cursor-pointer';
+
+            const primaryImg = document.createElement('img');
+            primaryImg.src = product.images[0];
+            primaryImg.alt = product.name;
+            primaryImg.loading = 'lazy';
+            primaryImg.onerror = function () { this.src = fallbackImg(product.name); };
+            primaryImg.className = 'product-img-primary w-full h-full object-cover object-center';
+
+            const secondaryImg = document.createElement('img');
+            secondaryImg.src = product.images[1] || product.images[0];
+            secondaryImg.alt = `${product.name} alternate view`;
+            secondaryImg.loading = 'lazy';
+            secondaryImg.onerror = function () { this.src = fallbackImg(product.name); };
+            secondaryImg.className = 'product-img-secondary absolute inset-0 w-full h-full object-cover object-center opacity-0';
+
+            // Top-Left Category & Discount Badges
+            const badges = document.createElement('div');
+            badges.className = 'absolute top-3 left-3 z-10 flex flex-col gap-1.5 items-start';
+            badges.innerHTML = `
+                <span class="px-2.5 py-0.5 rounded-full bg-black/60 backdrop-blur-md text-white text-[10px] font-semibold uppercase tracking-widest">${product.category}</span>
+                <span class="px-2 py-0.5 rounded-full bg-theme-accent text-white text-[10px] font-bold">-${discountPct}%</span>
+            `;
+
+            // Top-Right Wishlist Button
+            const heartBtn = document.createElement('button');
+            heartBtn.type = 'button';
+            heartBtn.ariaLabel = `Save ${product.name} to wishlist`;
+            heartBtn.className = `absolute top-3 right-3 z-10 p-2 rounded-full bg-white/85 backdrop-blur-md shadow-sm transition-transform active:scale-90 ${isWishlisted ? 'text-rose-600' : 'text-[#161514] hover:text-rose-600'}`;
+            heartBtn.innerHTML = `<svg class="w-4 h-4" fill="${isWishlisted ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>`;
+            heartBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleWishlist(product, selectedColor, selectedSize);
+            });
+
+            // Slide-Up Quick Add Bar on Hover
+            const quickAddBar = document.createElement('div');
+            quickAddBar.className = 'quick-add-bar absolute inset-x-0 bottom-0 z-10 p-3 bg-gradient-to-t from-black/85 via-black/65 to-transparent flex items-center justify-between gap-2';
+
+            const quickAddBtn = document.createElement('button');
+            quickAddBtn.type = 'button';
+            quickAddBtn.textContent = `+ Quick Add (${selectedSize})`;
+            quickAddBtn.className = 'flex-1 py-2 px-3 rounded-full bg-white text-[#161514] hover:bg-[#D4AF37] text-[11px] font-bold uppercase tracking-wider transition-colors';
+            quickAddBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                addToCart(product, selectedColor, selectedSize, 1);
+            });
+
+            const viewBtn = document.createElement('button');
+            viewBtn.type = 'button';
+            viewBtn.textContent = 'View';
+            viewBtn.className = 'py-2 px-3 rounded-full bg-white/20 backdrop-blur-md text-white hover:bg-white/35 text-[11px] font-semibold uppercase tracking-wider transition-colors';
+            viewBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                navigateToProduct(product.id);
+            });
+
+            quickAddBar.appendChild(quickAddBtn);
+            quickAddBar.appendChild(viewBtn);
+
+            mediaWrap.addEventListener('click', () => navigateToProduct(product.id));
+            mediaWrap.appendChild(primaryImg);
+            mediaWrap.appendChild(secondaryImg);
+            mediaWrap.appendChild(badges);
+            mediaWrap.appendChild(heartBtn);
+            mediaWrap.appendChild(quickAddBar);
+
+            // Semantic <figcaption>
+            const figcaption = document.createElement('figcaption');
+            figcaption.className = 'p-4 flex-1 flex flex-col justify-between gap-2.5';
+
+            const topInfo = document.createElement('div');
+            topInfo.className = 'space-y-1';
+
+            const metaRow = document.createElement('div');
+            metaRow.className = 'flex items-center justify-between text-xs';
+            metaRow.innerHTML = `
+                <span class="text-amber-500 font-medium">★ ${product.rating} <span class="text-theme-secondary font-normal">(${product.reviewsCount})</span></span>
+                <div class="flex items-baseline gap-1.5">
+                    <span class="text-[11px] line-through text-theme-secondary">${formatINR(product.originalPrice)}</span>
+                    <span class="text-sm font-bold text-theme-accent">${formatINR(product.price)}</span>
+                </div>
+            `;
+
+            const title = document.createElement('h3');
+            title.textContent = product.name;
+            title.className = 'font-serif text-lg sm:text-xl font-semibold text-theme-primary leading-snug cursor-pointer hover:text-theme-accent transition-colors';
+            title.addEventListener('click', () => navigateToProduct(product.id));
+
+            const fabric = document.createElement('p');
+            fabric.textContent = product.fabric;
+            fabric.className = 'text-xs text-theme-secondary';
+
+            topInfo.appendChild(metaRow);
+            topInfo.appendChild(title);
+            topInfo.appendChild(fabric);
+
+            // Color Swatches + View Details Link
+            const bottomRow = document.createElement('div');
+            bottomRow.className = 'flex items-center justify-between pt-2.5 border-t border-theme';
+
+            const swatches = document.createElement('div');
+            swatches.className = 'flex items-center gap-1.5';
+            product.colors.forEach((col, i) => {
+                const dot = document.createElement('span');
+                dot.title = col.name;
+                dot.style.backgroundColor = col.hex;
+                dot.className = `w-3.5 h-3.5 rounded-full border border-black/20 ${i === 0 ? 'ring-1 ring-offset-1 ring-[var(--accent)]' : ''}`;
+                swatches.appendChild(dot);
+            });
+
+            const detailsLink = document.createElement('button');
+            detailsLink.type = 'button';
+            detailsLink.textContent = 'View Details →';
+            detailsLink.className = 'text-[11px] font-semibold uppercase tracking-wider text-theme-primary hover:text-theme-accent transition-colors';
+            detailsLink.addEventListener('click', () => navigateToProduct(product.id));
+
+            bottomRow.appendChild(swatches);
+            bottomRow.appendChild(detailsLink);
+
+            figcaption.appendChild(topInfo);
+            figcaption.appendChild(bottomRow);
+
+            figure.appendChild(mediaWrap);
+            figure.appendChild(figcaption);
+            revealObserver.observe(figure);
+            return figure;
+        }
+
+        /**
+         * ====================================================================
+         * 6. COLLECTION PAGE RENDERING & FILTERING
+         * ====================================================================
+         */
+        function renderCategoryFilters() {
+            const categories = ['All', 'Men', 'Women', 'Streetwear', 'Festive', 'Accessories'];
+            categoryFiltersEl.innerHTML = '';
+
+            categories.forEach((cat) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = cat;
+                const isActive = cat === activeCategory;
+                btn.className = isActive
+                    ? 'px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider btn-editorial shadow-sm shrink-0'
+                    : 'px-5 py-2 rounded-full text-xs font-medium uppercase tracking-wider bg-theme-surface text-theme-secondary border border-theme hover:border-[var(--accent)] hover:text-theme-primary transition-all shrink-0';
+
+                btn.addEventListener('click', () => {
+                    activeCategory = cat;
+                    renderCategoryFilters();
+                    renderProducts();
+                });
+                categoryFiltersEl.appendChild(btn);
+            });
+        }
+
+        function renderProducts() {
+            let filtered = products.filter((p) => {
+                const matchesCat = activeCategory === 'All' || p.category === activeCategory;
+                const matchesPrice = p.price <= maxPrice;
+                const q = searchQuery.trim().toLowerCase();
+                const matchesSearch = !q || p.name.toLowerCase().includes(q) || p.fabric.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+                return matchesCat && matchesPrice && matchesSearch;
+            });
+
+            if (activeSort === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+            else if (activeSort === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+            else if (activeSort === 'rating-desc') filtered.sort((a, b) => b.rating - a.rating);
+
+            const hasFilters = activeCategory !== 'All' || searchQuery.trim() !== '' || maxPrice < 10000 || activeSort !== 'featured';
+            clearFiltersBarBtn.classList.toggle('hidden', !hasFilters);
+
+            resultsCounterEl.textContent = `Showing ${filtered.length} of ${products.length} pieces`;
+            productGridEl.innerHTML = '';
+
+            if (filtered.length === 0) {
+                emptyStateEl.classList.remove('hidden');
+                return;
+            }
+            emptyStateEl.classList.add('hidden');
+
+            filtered.forEach((product, idx) => {
+                productGridEl.appendChild(createProductFigureCard(product, idx));
+            });
+        }
+
+        /**
+         * ====================================================================
+         * 7. SPA HASH ROUTING & DEDICATED PRODUCT DETAIL PAGE (PDP)
+         * ====================================================================
+         */
+        function navigateToProduct(id) {
+            window.location.hash = `product/${id}`;
+        }
+
+        function navigateToCollection() {
+            window.location.hash = 'collection';
+        }
+
+        function handleRoute() {
+            const hash = window.location.hash;
+            const match = hash.match(/^#product\/(\d+)$/);
+
+            if (match) {
+                const prodId = Number(match[1]);
+                const product = products.find((p) => p.id === prodId);
+                if (product) {
+                    collectionView.classList.add('hidden');
+                    productDetailView.classList.remove('hidden');
+                    productDetailView.classList.remove('page-enter');
+                    void productDetailView.offsetWidth;
+                    productDetailView.classList.add('page-enter');
+                    renderProductDetailPage(product);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    return;
+                }
+            }
+
+            // Default: Show Collection Page
+            productDetailView.classList.add('hidden');
+            collectionView.classList.remove('hidden');
+            collectionView.classList.remove('page-enter');
+            void collectionView.offsetWidth;
+            collectionView.classList.add('page-enter');
+            renderProducts();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderProductDetailPage(product) {
+            let selectedColor = product.colors[0];
+            let selectedSize = product.sizes.includes('M') ? 'M' : product.sizes[0];
+            let qty = 1;
+            const discountPct = Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100);
+            const isWishlisted = wishlist.some((w) => w.id === product.id);
+
+            // 1. Breadcrumbs
+            pdpBreadcrumbsEl.innerHTML = `
+                <a href="#collection" class="hover:text-theme-accent transition-colors">Home</a>
+                <span>/</span>
+                <span class="text-theme-secondary">${product.category}</span>
+                <span>/</span>
+                <span class="text-theme-primary font-medium truncate max-w-[160px] sm:max-w-xs">${product.name}</span>
+            `;
+
+            // 2. Main 2-Column PDP Layout
+            pdpMainContainerEl.innerHTML = '';
+
+            // LEFT: Interactive Gallery with Hover-Zoom Main Image + Thumbnails
+            const galleryCol = document.createElement('div');
+            galleryCol.className = 'lg:col-span-7 space-y-4';
+
+            const zoomBox = document.createElement('div');
+            zoomBox.className = 'pdp-zoom-container relative aspect-[4/5] rounded-2xl bg-theme-subtle border border-theme';
+
+            const mainImg = document.createElement('img');
+            mainImg.src = product.images[0];
+            mainImg.alt = product.name;
+            mainImg.onerror = function () { this.src = fallbackImg(product.name); };
+            mainImg.className = 'pdp-zoom-img w-full h-full object-cover object-center';
+
+            // Smooth Hover Zoom Inspection
+            zoomBox.addEventListener('mousemove', (e) => {
+                const rect = zoomBox.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width) * 100;
+                const y = ((e.clientY - rect.top) / rect.height) * 100;
+                mainImg.style.transformOrigin = `${x}% ${y}%`;
+                mainImg.style.transform = 'scale(1.65)';
+            });
+            zoomBox.addEventListener('mouseleave', () => {
+                mainImg.style.transform = 'scale(1)';
+                mainImg.style.transformOrigin = 'center center';
+            });
+
+            zoomBox.appendChild(mainImg);
+
+            // Thumbnail Strip
+            const thumbStrip = document.createElement('div');
+            thumbStrip.className = 'grid grid-cols-3 gap-3 sm:gap-4';
+            const thumbBtns = [];
+
+            product.images.forEach((imgUrl, idx) => {
+                const tBtn = document.createElement('button');
+                tBtn.type = 'button';
+                tBtn.className = `aspect-[4/4] rounded-xl overflow-hidden border-2 transition-all ${idx === 0 ? 'border-[var(--accent)] opacity-100' : 'border-transparent opacity-65 hover:opacity-100'}`;
+                tBtn.innerHTML = `<img src="${imgUrl}" alt="${product.name} view ${idx + 1}" onerror="this.src='${fallbackImg(product.name)}'" class="w-full h-full object-cover" />`;
+                tBtn.addEventListener('click', () => {
+                    mainImg.src = imgUrl;
+                    thumbBtns.forEach((b, i) => {
+                        b.className = `aspect-[4/4] rounded-xl overflow-hidden border-2 transition-all ${i === idx ? 'border-[var(--accent)] opacity-100' : 'border-transparent opacity-65 hover:opacity-100'}`;
+                    });
+                });
+                thumbBtns.push(tBtn);
+                thumbStrip.appendChild(tBtn);
+            });
+
+            galleryCol.appendChild(zoomBox);
+            galleryCol.appendChild(thumbStrip);
+
+            // RIGHT: Product Info, Swatches, Sizes, Quantity, Actions & Accordions
+            const infoCol = document.createElement('div');
+            infoCol.className = 'lg:col-span-5 space-y-6';
+
+            const headerBlock = document.createElement('div');
+            headerBlock.className = 'space-y-2.5';
+            headerBlock.innerHTML = `
+                <div class="flex items-center gap-2.5">
+                    <span class="px-3 py-1 rounded-full bg-theme-subtle border border-theme text-[10px] font-bold uppercase tracking-[0.2em] text-theme-accent">${product.category}</span>
+                    <span class="text-xs font-medium text-amber-500">★ ${product.rating} <span class="text-theme-secondary">(${product.reviewsCount} reviews)</span></span>
+                </div>
+                <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-theme-primary leading-tight">${product.name}</h1>
+                <div class="flex items-baseline gap-3 pt-1">
+                    <span class="text-2xl sm:text-3xl font-bold text-theme-primary">${formatINR(product.price)}</span>
+                    <span class="text-base line-through text-theme-secondary">${formatINR(product.originalPrice)}</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-theme-accent text-white text-xs font-bold">Save ${discountPct}%</span>
+                </div>
+                <p class="text-sm text-theme-secondary leading-relaxed pt-2">${product.description}</p>
+            `;
+
+            // Color Selector
+            const colorSection = document.createElement('div');
+            colorSection.className = 'space-y-2.5 pt-4 border-t border-theme';
+            const colorLabel = document.createElement('p');
+            colorLabel.className = 'text-xs uppercase tracking-wider text-theme-secondary';
+            colorLabel.innerHTML = `Color: <strong class="text-theme-primary">${selectedColor.name}</strong>`;
+
+            const colorWrap = document.createElement('div');
+            colorWrap.className = 'flex items-center gap-2.5';
+            const cBtns = [];
+            product.colors.forEach((col) => {
+                const cb = document.createElement('button');
+                cb.type = 'button';
+                cb.title = col.name;
+                cb.style.backgroundColor = col.hex;
+                cb.className = `w-8 h-8 rounded-full border-2 transition-transform ${col.name === selectedColor.name ? 'border-[var(--accent)] scale-110' : 'border-transparent hover:scale-105'}`;
+                cb.addEventListener('click', () => {
+                    selectedColor = col;
+                    colorLabel.innerHTML = `Color: <strong class="text-theme-primary">${selectedColor.name}</strong>`;
+                    cBtns.forEach((b, i) => {
+                        b.className = `w-8 h-8 rounded-full border-2 transition-transform ${product.colors[i].name === selectedColor.name ? 'border-[var(--accent)] scale-110' : 'border-transparent hover:scale-105'}`;
+                    });
+                });
+                cBtns.push(cb);
+                colorWrap.appendChild(cb);
+            });
+            colorSection.appendChild(colorLabel);
+            colorSection.appendChild(colorWrap);
+
+            // Size Selector + Size Guide Modal Trigger
+            const sizeSection = document.createElement('div');
+            sizeSection.className = 'space-y-2.5';
+            const sizeTop = document.createElement('div');
+            sizeTop.className = 'flex items-center justify-between';
+            sizeTop.innerHTML = `<span class="text-xs uppercase tracking-wider text-theme-secondary">Select Size</span>`;
+
+            const sgTrigger = document.createElement('button');
+            sgTrigger.type = 'button';
+            sgTrigger.textContent = 'Size Guide';
+            sgTrigger.className = 'text-xs font-semibold text-theme-accent underline underline-offset-2';
+            sgTrigger.addEventListener('click', () => {
+                sizeGuideModal.classList.remove('hidden');
+                sizeGuideModal.classList.add('flex');
+            });
+            sizeTop.appendChild(sgTrigger);
+
+            const sizeGrid = document.createElement('div');
+            sizeGrid.className = 'flex flex-wrap gap-2';
+            const sBtns = [];
+            product.sizes.forEach((sz) => {
+                const sb = document.createElement('button');
+                sb.type = 'button';
+                sb.textContent = sz;
+                const setClass = (active) => active
+                    ? 'min-w-[46px] h-11 px-3.5 rounded-xl text-xs font-bold btn-editorial'
+                    : 'min-w-[46px] h-11 px-3.5 rounded-xl text-xs font-medium bg-theme-surface text-theme-primary border border-theme hover:border-[var(--accent)] transition-colors';
+                sb.className = setClass(sz === selectedSize);
+                sb.addEventListener('click', () => {
+                    selectedSize = sz;
+                    sBtns.forEach((b) => (b.className = setClass(b.textContent === selectedSize)));
+                });
+                sBtns.push(sb);
+                sizeGrid.appendChild(sb);
+            });
+            sizeSection.appendChild(sizeTop);
+            sizeSection.appendChild(sizeGrid);
+
+            // Quantity Stepper + Add to Bag + Wishlist
+            const actionRow = document.createElement('div');
+            actionRow.className = 'flex flex-col sm:flex-row gap-3 pt-2';
+
+            const qtyBox = document.createElement('div');
+            qtyBox.className = 'inline-flex items-center justify-between border border-theme rounded-full bg-theme-surface px-2 h-12 sm:w-32 shrink-0';
+            const decBtn = document.createElement('button');
+            decBtn.type = 'button';
+            decBtn.textContent = '−';
+            decBtn.className = 'w-8 h-8 text-lg text-theme-primary hover:text-theme-accent';
+            const qtyVal = document.createElement('span');
+            qtyVal.textContent = qty;
+            qtyVal.className = 'text-sm font-bold text-theme-primary';
+            const incBtn = document.createElement('button');
+            incBtn.type = 'button';
+            incBtn.textContent = '+';
+            incBtn.className = 'w-8 h-8 text-lg text-theme-primary hover:text-theme-accent';
+
+            decBtn.addEventListener('click', () => { if (qty > 1) { qty--; qtyVal.textContent = qty; } });
+            incBtn.addEventListener('click', () => { qty++; qtyVal.textContent = qty; });
+            qtyBox.appendChild(decBtn);
+            qtyBox.appendChild(qtyVal);
+            qtyBox.appendChild(incBtn);
+
+            const addBagBtn = document.createElement('button');
+            addBagBtn.type = 'button';
+            addBagBtn.textContent = 'Add to Bag';
+            addBagBtn.className = 'flex-1 h-12 rounded-full btn-editorial text-xs font-bold uppercase tracking-[0.16em] shadow-sm active:scale-95';
+            addBagBtn.addEventListener('click', () => addToCart(product, selectedColor, selectedSize, qty));
+
+            const wishBtn = document.createElement('button');
+            wishBtn.type = 'button';
+            wishBtn.ariaLabel = 'Save to Wishlist';
+            wishBtn.className = `h-12 px-4 rounded-full border border-theme bg-theme-surface flex items-center justify-center gap-2 text-xs font-semibold transition-colors ${isWishlisted ? 'text-rose-500 border-rose-400' : 'text-theme-primary hover:border-[var(--accent)]'}`;
+            wishBtn.innerHTML = `<svg class="w-4 h-4" fill="${isWishlisted ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>`;
+            wishBtn.addEventListener('click', () => {
+                toggleWishlist(product, selectedColor, selectedSize);
+                renderProductDetailPage(product);
+            });
+
+            actionRow.appendChild(qtyBox);
+            actionRow.appendChild(addBagBtn);
+            actionRow.appendChild(wishBtn);
+
+            // Smooth Expandable Accordions
+            const accordionsWrap = document.createElement('div');
+            accordionsWrap.className = 'pt-4 divide-y divide-[var(--border-color)] border-t border-b border-theme';
+
+            const accordionData = [
+                { title: 'Fabric & Care', body: `${product.fabric}. ${product.care}` },
+                { title: 'Fit & Sizing', body: product.fit },
+                { title: 'Shipping & Easy Returns', body: 'Complimentary express shipping on orders above ₹4,999. Easy 14-day doorstep returns and exchanges.' }
+            ];
+
+            accordionData.forEach((acc, i) => {
+                const item = document.createElement('div');
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'w-full py-4 flex items-center justify-between text-left text-xs font-bold uppercase tracking-wider text-theme-primary';
+                btn.innerHTML = `<span>${acc.title}</span><span class="text-base font-normal transition-transform duration-300">${i === 0 ? '−' : '+'}</span>`;
+
+                const content = document.createElement('div');
+                content.className = 'accordion-content text-xs sm:text-sm text-theme-secondary leading-relaxed';
+                content.innerHTML = `<p class="pb-4">${acc.body}</p>`;
+                if (i === 0) content.style.maxHeight = '160px';
+
+                btn.addEventListener('click', () => {
+                    const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+                    content.style.maxHeight = isOpen ? '0px' : content.scrollHeight + 'px';
+                    btn.lastElementChild.textContent = isOpen ? '+' : '−';
+                });
+
+                item.appendChild(btn);
+                item.appendChild(content);
+                accordionsWrap.appendChild(item);
+            });
+
+            infoCol.appendChild(headerBlock);
+            infoCol.appendChild(colorSection);
+            infoCol.appendChild(sizeSection);
+            infoCol.appendChild(actionRow);
+            infoCol.appendChild(accordionsWrap);
+
+            pdpMainContainerEl.appendChild(galleryCol);
+            pdpMainContainerEl.appendChild(infoCol);
+
+            // 3. Customer Reviews Section
+            pdpReviewsSectionEl.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-theme-accent">Verified Feedback</span>
+                        <h2 class="font-serif text-3xl font-medium text-theme-primary mt-1">Client Reviews</h2>
+                    </div>
+                    <div class="text-sm font-medium text-theme-primary">
+                        <span class="text-amber-500 text-lg">★★★★★</span> ${product.rating} out of 5 (${product.reviewsCount} reviews)
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    ${product.reviews.map((r) => `
+                        <div class="p-5 rounded-2xl bg-theme-surface border border-theme space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <span class="font-semibold text-sm text-theme-primary">${r.author}</span>
+                                    <span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 text-[10px] font-semibold">Verified Buyer</span>
+                                </div>
+                                <span class="text-xs text-theme-secondary">${r.date}</span>
+                            </div>
+                            <div class="text-amber-500 text-xs">${'★'.repeat(r.rating)}</div>
+                            <p class="text-sm text-theme-secondary leading-relaxed">"${r.text}"</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
+            // 4. Related Products ("You May Also Like" using semantic <figure>)
+            relatedProductsGridEl.innerHTML = '';
+            const related = products.filter((p) => p.id !== product.id && p.category === product.category);
+            const fallbackRelated = products.filter((p) => p.id !== product.id && p.category !== product.category);
+            const finalRelated = [...related, ...fallbackRelated].slice(0, 4);
+
+            finalRelated.forEach((relProd, idx) => {
+                relatedProductsGridEl.appendChild(createProductFigureCard(relProd, idx));
+            });
+        }
+
+        /**
+         * ====================================================================
+         * 8. WISHLIST ARRAY OPERATIONS
+         * ====================================================================
+         */
+        function toggleWishlist(product, color, size) {
+            const idx = wishlist.findIndex((item) => item.id === product.id);
+            if (idx > -1) {
+                wishlist.splice(idx, 1);
+                showToast(`Removed ${product.name} from wishlist`);
+            } else {
+                wishlist.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    color: color || product.colors[0],
+                    size: size || product.sizes[0],
+                    image: product.images[0]
+                });
+                showToast(`Saved ${product.name} to wishlist`, product.images[0]);
+            }
+            saveState();
+            updateWishlistUI();
+            if (!collectionView.classList.contains('hidden')) renderProducts();
+        }
+
+        function updateWishlistUI() {
+            headerWishlistCountEl.textContent = wishlist.length;
+            wishlistCountTextEl.textContent = `${wishlist.length} ${wishlist.length === 1 ? 'saved piece' : 'saved pieces'}`;
+            wishlistItemsContainerEl.innerHTML = '';
+
+            if (wishlist.length === 0) {
+                wishlistItemsContainerEl.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-center py-12"><p class="font-serif text-xl text-theme-primary">Your wishlist is empty</p><p class="text-xs text-theme-secondary mt-1">Tap the heart icon on any silhouette to save it.</p></div>`;
+                return;
+            }
+
+            wishlist.forEach((item) => {
+                const card = document.createElement('div');
+                card.className = 'flex gap-3 p-3 bg-theme-surface rounded-xl border border-theme';
+
+                const img = document.createElement('img');
+                img.src = item.image;
+                img.alt = item.name;
+                img.onerror = function () { this.src = fallbackImg(item.name); };
+                img.className = 'w-16 h-20 object-cover rounded-lg shrink-0 cursor-pointer';
+                img.addEventListener('click', () => { closeAllDrawers(); navigateToProduct(item.id); });
+
+                const info = document.createElement('div');
+                info.className = 'flex-1 min-w-0 flex flex-col justify-between';
+                info.innerHTML = `<div><h4 class="text-sm font-semibold text-theme-primary truncate">${item.name}</h4><p class="text-xs text-theme-secondary">${item.color.name} • ${item.size} • ${formatINR(item.price)}</p></div>`;
+
+                const actions = document.createElement('div');
+                actions.className = 'flex items-center gap-2.5 mt-2';
+
+                const moveBtn = document.createElement('button');
+                moveBtn.type = 'button';
+                moveBtn.textContent = 'Move to Bag';
+                moveBtn.className = 'px-3 py-1.5 rounded-full btn-editorial text-[11px] font-semibold';
+                moveBtn.addEventListener('click', () => {
+                    const fullProd = products.find((p) => p.id === item.id);
+                    if (fullProd) addToCart(fullProd, item.color, item.size, 1);
+                    wishlist = wishlist.filter((w) => w.id !== item.id);
+                    saveState();
+                    updateWishlistUI();
+                    if (!collectionView.classList.contains('hidden')) renderProducts();
+                });
+
+                const remBtn = document.createElement('button');
+                remBtn.type = 'button';
+                remBtn.textContent = 'Remove';
+                remBtn.className = 'text-[11px] font-medium text-theme-secondary hover:text-red-500';
+                remBtn.addEventListener('click', () => {
+                    wishlist = wishlist.filter((w) => w.id !== item.id);
+                    saveState();
+                    updateWishlistUI();
+                    if (!collectionView.classList.contains('hidden')) renderProducts();
+                });
+
+                actions.appendChild(moveBtn);
+                actions.appendChild(remBtn);
+                info.appendChild(actions);
+                card.appendChild(img);
+                card.appendChild(info);
+                wishlistItemsContainerEl.appendChild(card);
+            });
+        }
+
+        /**
+         * ====================================================================
+         * 9. CART ARRAY OPERATIONS, PROMO COUPONS & REAL-TIME TOTALS
+         * ====================================================================
+         */
+        function addToCart(product, color, size, quantity = 1) {
+            const existing = cart.find((item) => item.id === product.id && item.size === size && item.color.name === color.name);
+            if (existing) {
+                existing.quantity += quantity;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    size: size,
+                    color: color,
+                    quantity: quantity,
+                    image: product.images[0]
+                });
+            }
+            saveState();
+            updateCartUI();
+            bounceBadge(headerCartCountEl);
+            showToast(`Added ${product.name} (${size}) to bag`, product.images[0]);
+        }
+
+        function updateItemQuantity(index, delta) {
+            cart[index].quantity += delta;
+            if (cart[index].quantity <= 0) cart.splice(index, 1);
+            saveState();
+            updateCartUI();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            saveState();
+            updateCartUI();
+        }
+
+        function clearCart() {
+            cart = [];
+            appliedCoupon = null;
+            saveState();
+            updateCartUI();
+            showToast('Shopping bag cleared');
+        }
+
+        function renderCouponChips() {
+            couponQuickChipsEl.innerHTML = '';
+            coupons.forEach((c) => {
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                const isApplied = appliedCoupon && appliedCoupon.code === c.code;
+                chip.textContent = isApplied ? `${c.code} ✓` : c.code;
+                chip.className = isApplied
+                    ? 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 border border-emerald-500/40'
+                    : 'px-2.5 py-1 rounded-full text-[10px] font-semibold bg-theme-subtle text-theme-secondary border border-theme hover:border-[var(--accent)] hover:text-theme-primary';
+                chip.addEventListener('click', () => applyCouponCode(c.code));
+                couponQuickChipsEl.appendChild(chip);
+            });
+        }
+
+        function applyCouponCode(rawCode) {
+            const code = rawCode.trim().toUpperCase();
+            const found = coupons.find((c) => c.code === code);
+            const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+            couponFeedbackEl.classList.remove('hidden', 'text-emerald-600', 'text-red-500');
+            if (!found) {
+                couponFeedbackEl.textContent = 'Invalid code. Try STYLE15, FIRST500, or FREESHIP.';
+                couponFeedbackEl.classList.add('text-red-500');
+                return;
+            }
+            if (subtotal < found.minOrder) {
+                couponFeedbackEl.textContent = `${found.code} requires a minimum subtotal of ${formatINR(found.minOrder)}.`;
+                couponFeedbackEl.classList.add('text-red-500');
+                return;
+            }
+            appliedCoupon = found;
+            couponInputEl.value = found.code;
+            couponFeedbackEl.textContent = `Applied ${found.code}: ${found.label}`;
+            couponFeedbackEl.classList.add('text-emerald-600');
+            saveState();
+            updateCartUI();
+            showToast(`Promo code ${found.code} applied`);
+        }
+
+        function calculateTotals() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+            if (appliedCoupon && subtotal < appliedCoupon.minOrder) {
+                appliedCoupon = null;
+                saveState();
+            }
+
+            let discount = 0;
+            if (appliedCoupon && subtotal > 0) {
+                if (appliedCoupon.type === 'percent') discount = subtotal * (appliedCoupon.value / 100);
+                else if (appliedCoupon.type === 'flat') discount = Math.min(appliedCoupon.value, subtotal);
+            }
+
+            const discountedSubtotal = Math.max(subtotal - discount, 0);
+            const isFreeShipCoupon = appliedCoupon && appliedCoupon.type === 'shipping';
+            const shipping = subtotal === 0 ? 0 : (subtotal >= FREE_SHIPPING_THRESHOLD || isFreeShipCoupon) ? 0 : FLAT_SHIPPING_RATE;
+            const tax = discountedSubtotal * TAX_RATE;
+            const grandTotal = discountedSubtotal + shipping + tax;
+
+            return { totalItems, subtotal, discount, shipping, tax, grandTotal };
+        }
+
+        function updateCartUI() {
+            const { totalItems, subtotal, discount, shipping, tax, grandTotal } = calculateTotals();
+
+            headerCartCountEl.textContent = totalItems;
+            headerCartTotalEl.textContent = formatINR(grandTotal);
+            drawerItemCountTextEl.textContent = `${totalItems} ${totalItems === 1 ? 'item' : 'items'} selected`;
+
+            const pct = Math.min((subtotal / FREE_SHIPPING_THRESHOLD) * 100, 100);
+            shippingProgressBarEl.style.width = `${pct}%`;
+            if (subtotal === 0) {
+                shippingProgressTextEl.textContent = `Add ${formatINR(FREE_SHIPPING_THRESHOLD)} for complimentary express shipping`;
+            } else if (subtotal < FREE_SHIPPING_THRESHOLD && !(appliedCoupon && appliedCoupon.type === 'shipping')) {
+                shippingProgressTextEl.textContent = `Add ${formatINR(FREE_SHIPPING_THRESHOLD - subtotal)} more for free express shipping`;
+            } else {
+                shippingProgressTextEl.textContent = 'Complimentary express shipping unlocked!';
+            }
+
+            cartSubtotalEl.textContent = formatINR(subtotal);
+            if (discount > 0) {
+                discountRowEl.classList.remove('hidden');
+                discountRowEl.classList.add('flex');
+                discountLabelEl.textContent = `Discount (${appliedCoupon.code})`;
+                cartDiscountEl.textContent = `-${formatINR(discount)}`;
+            } else {
+                discountRowEl.classList.add('hidden');
+                discountRowEl.classList.remove('flex');
+            }
+            cartShippingEl.textContent = subtotal === 0 ? '₹0' : shipping === 0 ? 'FREE' : formatINR(shipping);
+            cartTaxEl.textContent = formatINR(tax);
+            cartGrandTotalEl.textContent = formatINR(grandTotal);
+
+            renderCouponChips();
+
+            const isEmpty = cart.length === 0;
+            clearCartBtn.disabled = isEmpty;
+            checkoutBtn.disabled = isEmpty;
+
+            cartItemsContainerEl.innerHTML = '';
+            if (isEmpty) {
+                cartItemsContainerEl.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-center py-12"><p class="font-serif text-xl text-theme-primary">Your bag is empty</p><p class="text-xs text-theme-secondary mt-1 max-w-[220px]">Explore the collection to add silhouettes and watch your total update live.</p></div>`;
+                return;
+            }
+
+            cart.forEach((item, index) => {
+                const row = document.createElement('div');
+                row.className = 'flex gap-3 p-3 bg-theme-surface rounded-xl border border-theme';
+
+                const img = document.createElement('img');
+                img.src = item.image;
+                img.alt = item.name;
+                img.onerror = function () { this.src = fallbackImg(item.name); };
+                img.className = 'w-16 h-20 object-cover rounded-lg shrink-0';
+
+                const details = document.createElement('div');
+                details.className = 'flex-1 min-w-0 flex flex-col justify-between';
+
+                const top = document.createElement('div');
+                top.className = 'flex items-start justify-between gap-2';
+                top.innerHTML = `<div class="min-w-0"><h4 class="text-sm font-semibold text-theme-primary truncate">${item.name}</h4><p class="text-[11px] text-theme-secondary">${item.color.name} • Size ${item.size}</p></div>`;
+
+                const remBtn = document.createElement('button');
+                remBtn.type = 'button';
+                remBtn.ariaLabel = 'Remove item';
+                remBtn.className = 'text-theme-secondary hover:text-red-500 p-0.5';
+                remBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>`;
+                remBtn.addEventListener('click', () => removeFromCart(index));
+                top.appendChild(remBtn);
+
+                const bottom = document.createElement('div');
+                bottom.className = 'flex items-center justify-between mt-2';
+
+                const stepper = document.createElement('div');
+                stepper.className = 'inline-flex items-center border border-theme rounded-full bg-theme-main';
+                const dec = document.createElement('button');
+                dec.type = 'button';
+                dec.textContent = '−';
+                dec.className = 'w-7 h-6 flex items-center justify-center text-sm text-theme-primary hover:text-theme-accent';
+                dec.addEventListener('click', () => updateItemQuantity(index, -1));
+
+                const qtySpan = document.createElement('span');
+                qtySpan.textContent = item.quantity;
+                qtySpan.className = 'w-6 text-center text-xs font-bold text-theme-primary';
+
+                const inc = document.createElement('button');
+                inc.type = 'button';
+                inc.textContent = '+';
+                inc.className = 'w-7 h-6 flex items-center justify-center text-sm text-theme-primary hover:text-theme-accent';
+                inc.addEventListener('click', () => updateItemQuantity(index, 1));
+
+                stepper.appendChild(dec);
+                stepper.appendChild(qtySpan);
+                stepper.appendChild(inc);
+
+                const lineTotal = document.createElement('span');
+                lineTotal.textContent = formatINR(item.price * item.quantity);
+                lineTotal.className = 'text-sm font-bold text-theme-primary';
+
+                bottom.appendChild(stepper);
+                bottom.appendChild(lineTotal);
+
+                details.appendChild(top);
+                details.appendChild(bottom);
+                row.appendChild(img);
+                row.appendChild(details);
+                cartItemsContainerEl.appendChild(row);
+            });
+        }
+
+        /**
+         * ====================================================================
+         * 10. DRAWERS, MODALS & CHECKOUT DIGITAL INVOICE
+         * ====================================================================
+         */
+        function openDrawer(drawerEl) {
+            closeAllDrawers();
+            drawerOverlay.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                drawerOverlay.classList.remove('opacity-0');
+                drawerEl.classList.remove('translate-x-full');
+            });
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAllDrawers() {
+            drawerOverlay.classList.add('opacity-0');
+            cartDrawer.classList.add('translate-x-full');
+            wishlistDrawer.classList.add('translate-x-full');
+            setTimeout(() => drawerOverlay.classList.add('hidden'), 300);
+            document.body.style.overflow = '';
+        }
+
+        function openCheckoutModal() {
+            if (cart.length === 0) return;
+            const { totalItems, grandTotal } = calculateTotals();
+            checkoutSummaryLineEl.textContent = `${totalItems} ${totalItems === 1 ? 'piece' : 'pieces'} • Payable Total: ${formatINR(grandTotal)}`;
+            checkoutStepFormEl.classList.remove('hidden');
+            checkoutStepInvoiceEl.classList.add('hidden');
+            formErrorMsgEl.classList.add('hidden');
+            closeAllDrawers();
+            checkoutModal.classList.remove('hidden');
+            checkoutModal.classList.add('flex');
+        }
+
+        function closeCheckoutModal() {
+            checkoutModal.classList.add('hidden');
+            checkoutModal.classList.remove('flex');
+        }
+
+        checkoutFormEl.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const address = document.getElementById('custAddress').value.trim();
+            const payment = document.querySelector('input[name="paymentMethod"]:checked').value;
+
+            if (!name || phone.length < 10 || !address) {
+                formErrorMsgEl.textContent = 'Please provide a valid name, 10-digit phone number, and delivery address.';
+                formErrorMsgEl.classList.remove('hidden');
+                return;
+            }
+
+            const { subtotal, discount, shipping, tax, grandTotal } = calculateTotals();
+            const orderId = `SR-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+            const dateStr = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+
+            invoiceBodyEl.innerHTML = `
+                <div class="flex justify-between items-center pb-2 border-b border-theme">
+                    <div><p class="text-[10px] uppercase tracking-wider text-theme-secondary">Order ID</p><p class="font-mono font-bold text-sm text-theme-primary">${orderId}</p></div>
+                    <div class="text-right"><p class="text-[10px] uppercase tracking-wider text-theme-secondary">Date</p><p class="font-medium text-theme-primary">${dateStr}</p></div>
+                </div>
+                <div class="space-y-0.5 text-theme-secondary">
+                    <p><strong class="text-theme-primary">Customer:</strong> ${name} (${phone})</p>
+                    <p><strong class="text-theme-primary">Address:</strong> ${address}</p>
+                    <p><strong class="text-theme-primary">Payment:</strong> ${payment}</p>
+                </div>
+                <div class="pt-2 space-y-1">
+                    ${cart.map((item) => `<div class="flex justify-between gap-2 py-1 border-b border-theme/60"><span class="text-theme-primary">${item.quantity}× ${item.name} (${item.color.name}, ${item.size})</span><span class="font-semibold shrink-0">${formatINR(item.price * item.quantity)}</span></div>`).join('')}
+                </div>
+                <div class="pt-2 space-y-1 text-theme-secondary">
+                    <div class="flex justify-between"><span>Subtotal</span><span>${formatINR(subtotal)}</span></div>
+                    ${discount > 0 ? `<div class="flex justify-between text-emerald-600"><span>Promo (${appliedCoupon.code})</span><span>-${formatINR(discount)}</span></div>` : ''}
+                    <div class="flex justify-between"><span>Shipping</span><span>${shipping === 0 ? 'FREE' : formatINR(shipping)}</span></div>
+                    <div class="flex justify-between"><span>GST (5%)</span><span>${formatINR(tax)}</span></div>
+                    <div class="flex justify-between pt-2 border-t border-theme text-sm font-bold text-theme-primary"><span>Total Paid</span><span class="text-theme-accent">${formatINR(grandTotal)}</span></div>
+                </div>
+            `;
+
+            checkoutStepFormEl.classList.add('hidden');
+            checkoutStepInvoiceEl.classList.remove('hidden');
+
+            cart = [];
+            appliedCoupon = null;
+            couponInputEl.value = '';
+            couponFeedbackEl.classList.add('hidden');
+            checkoutFormEl.reset();
+            saveState();
+            updateCartUI();
+        });
+
+        /**
+         * ====================================================================
+         * 11. EVENT LISTENERS & INITIALIZATION
+         * ====================================================================
+         */
+        backToCollectionBtn.addEventListener('click', navigateToCollection);
+        openCartBtn.addEventListener('click', () => openDrawer(cartDrawer));
+        closeCartBtn.addEventListener('click', closeAllDrawers);
+        openWishlistBtn.addEventListener('click', () => openDrawer(wishlistDrawer));
+        closeWishlistBtn.addEventListener('click', closeAllDrawers);
+        drawerOverlay.addEventListener('click', closeAllDrawers);
+
+        clearCartBtn.addEventListener('click', clearCart);
+        checkoutBtn.addEventListener('click', openCheckoutModal);
+        closeCheckoutModalBtn.addEventListener('click', closeCheckoutModal);
+        finishCheckoutBtn.addEventListener('click', closeCheckoutModal);
+        closeSizeGuideBtn.addEventListener('click', () => { sizeGuideModal.classList.add('hidden'); sizeGuideModal.classList.remove('flex'); });
+        applyCouponBtn.addEventListener('click', () => applyCouponCode(couponInputEl.value));
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeAllDrawers();
+                closeCheckoutModal();
+                sizeGuideModal.classList.add('hidden');
+                sizeGuideModal.classList.remove('flex');
+            }
+        });
+
+        function handleSearch(val) {
+            searchQuery = val;
+            searchInputEl.value = val;
+            mobileSearchInputEl.value = val;
+            if (!productDetailView.classList.contains('hidden')) navigateToCollection();
+            else renderProducts();
+        }
+        searchInputEl.addEventListener('input', (e) => handleSearch(e.target.value));
+        mobileSearchInputEl.addEventListener('input', (e) => handleSearch(e.target.value));
+
+        priceRangeSliderEl.addEventListener('input', (e) => {
+            maxPrice = Number(e.target.value);
+            priceRangeValueEl.textContent = formatINR(maxPrice);
+            renderProducts();
+        });
+
+        sortSelectEl.addEventListener('change', (e) => {
+            activeSort = e.target.value;
+            renderProducts();
+        });
+
+        function resetAllFilters() {
+            activeCategory = 'All';
+            searchQuery = '';
+            maxPrice = 10000;
+            activeSort = 'featured';
+            searchInputEl.value = '';
+            mobileSearchInputEl.value = '';
+            priceRangeSliderEl.value = 10000;
+            priceRangeValueEl.textContent = formatINR(10000);
+            sortSelectEl.value = 'featured';
+            renderCategoryFilters();
+            renderProducts();
+            showToast('All filters reset');
+        }
+        clearFiltersBarBtn.addEventListener('click', resetAllFilters);
+        resetFiltersBtn.addEventListener('click', resetAllFilters);
+
+        window.addEventListener('hashchange', handleRoute);
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            applyTheme(currentTheme);
+            renderCategoryFilters();
+            updateWishlistUI();
+            updateCartUI();
+            handleRoute();
+        });
+    </script>
+</body>
+</html>
